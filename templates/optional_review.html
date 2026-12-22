@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Optional review</title>
+<style>
+body { margin: 0; font: 18px/1.5 sans-serif; }
+header { padding: .5rem 1rem; }
+#workspace { display: flex; height: 80vh; }
+#snapshot-stage { flex: 1; min-width: 0; overflow: auto; background: #ddd; }
+#snapshot-size { position: relative; }
+#snapshot-frame { width: 1366px; height: 900px; border: none; transform-origin: top left; position: absolute; top: 0; left: 0; }
+aside { flex: 0 0 300px; padding: 1rem; }
+.mark { position: absolute; border: 3px solid #1746a2; pointer-events: none; box-sizing: border-box; }
+.mark span { position: absolute; bottom: 100%; background: #1746a2; color: white; padding: 0 .3rem; }
+#mark-b { border-color: #8c176a; }
+#mark-b span { background: #8c176a; }
+button { font: inherit; margin: .3rem; }
+</style>
+<header><h1>Optional review</h1><p>You may skip this review.</p>
+<label>Zoom <select id="snapshot-zoom"><option value="1">Fit</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+<a href="/annotate/{{ snapshot_id }}">Leave review</a></header>
+<main id="workspace" data-snapshot="{{ snapshot_id }}">
+<div id="snapshot-stage"><div id="snapshot-size">
+<iframe id="snapshot-frame" width="1366" height="900" sandbox="allow-same-origin" title="Saved page"></iframe>
+<div id="mark-a" class="mark" hidden><span>A</span></div><div id="mark-b" class="mark" hidden><span>B</span></div>
+</div></div>
+<aside><p>Look at the two marked parts of the saved page. Does part B help explain part A?</p>
+<p id="review-position"></p><p id="review-message" role="status"></p>
+<div id="review-answers"><button data-answer="yes" disabled>Yes</button><button data-answer="no" disabled>No</button><button data-answer="unsure" disabled>Unsure</button></div>
+<button id="review-previous" disabled>Previous</button><button id="review-next" disabled>Next</button>
+</aside></main><script src="/static/snapshot_layout.js"></script><script src="/static/optional_review.js"></script></html>

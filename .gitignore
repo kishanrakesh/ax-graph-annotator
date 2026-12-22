@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+*.sqlite*
+*.db
+.withdrawals/
+.heroku-*/
+RECOVERY_HOLD
+*.log
+**/annotations*.json*
+**/state.json
+**/sessions*.json
+**/cookies*.json

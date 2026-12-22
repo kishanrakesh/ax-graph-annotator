@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Your study code</title>
+<link rel="stylesheet" href="/static/ui.css">
+<body class="ui-screen"><main class="ui-card">
+<h1>Your study code</h1><p><span id="code" class="ui-code">{{ code }}</span></p>
+<p>Write it down. It is the only way to come back to your work, and it can't be recovered if lost. We don't store your name.</p>
+<p><button class="ui-btn ui-btn--primary" onclick="try { localStorage.setItem('study_code', document.getElementById('code').textContent); } catch (e) {} location.href='/'">I've written it down</button></p>
+<p><a href="/withdraw">Withdraw by code</a></p></main></body></html>

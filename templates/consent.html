@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Study consent</title>
+<link rel="stylesheet" href="/static/ui.css">
+<body class="ui-screen">
+<main class="ui-card">
+<h1>Study consent</h1><div style="white-space: pre-wrap">{{ consent_text }}</div>
+<form method="post" action="/api/code" class="ui-group"><input type="hidden" name="token" value="{{ token }}">
+<button name="decision" value="agree" class="ui-btn ui-btn--primary">I agree</button>
+<button type="button" class="ui-btn ui-btn--secondary" onclick="document.getElementById('declined').hidden=false; this.form.hidden=true">{{ "I don't agree" }}</button></form>
+<p id="declined" hidden>You have declined. No study code has been issued. You may close this page.</p>
+</main></body></html>

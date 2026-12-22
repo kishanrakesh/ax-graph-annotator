@@ -1,0 +1,36 @@
+{
+  "website": "practice_2",
+  "url": "Made-up page for practice",
+  "final_url": "http://127.0.0.1:8765/practice-2.html",
+  "redirected": false,
+  "captured_at": "2026-12-20T15:11:34.849829+00:00",
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "account_state": "logged_out",
+  "seeding_recipe": "TBD",
+  "settle": {
+    "wait_until": "load",
+    "network_idle": true,
+    "fixed_settle_ms": 2000
+  },
+  "scroll": {
+    "max_scrolls": 10,
+    "step_viewport_fraction": 1.0,
+    "settle_ms": 800
+  },
+  "tranco": {
+    "rank": null,
+    "band": null
+  },
+  "content_sha256": "e4b1bb296e188dcd5e2c9230a417eec33961e9c6bb76df73a6fb7908ed07e8dd",
+  "snapshot_html": "snapshot.html",
+  "counts": {
+    "top1_nodes": 23,
+    "bottom_nodes": 23,
+    "top2_nodes": 23
+  },
+  "graph": "page.graph.json",
+  "timestamp": "2026-12-20T15:11:34.849829+00:00"
+}

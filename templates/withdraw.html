@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Withdraw by code</title><main>
+<h1>Withdraw by code</h1>
+<!-- Wording: IRB-approved questionnaire, Step 8. Withdrawal. -->
+<form id="withdraw"><p><label for="code">Enter your study code to delete your study records.</label></p>
+<p><input id="code" autocomplete="off" required></p>
+<button id="continue">Continue</button></form>
+<section id="confirm-step" hidden><p>This deletes your records from the study database. It cannot remove data already published in anonymous form.</p>
+<button id="delete" type="button">Delete my records</button> <button id="cancel" type="button">Cancel</button></section>
+<p id="result" role="status"></p><a href="/">Back to page list</a>
+<script>
+const form = document.getElementById('withdraw');
+const step = document.getElementById('confirm-step');
+const result = document.getElementById('result');
+form.onsubmit = (event) => {
+    event.preventDefault();
+    result.textContent = '';
+    form.hidden = true;
+    step.hidden = false;
+};
+document.getElementById('cancel').onclick = () => {
+    step.hidden = true;
+    form.hidden = false;
+};
+document.getElementById('delete').onclick = async () => {
+    const code = document.getElementById('code').value;
+    try {
+        const response = await fetch('/api/withdraw', {method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({code, confirm: true})});
+        const body = await response.json();
+        if (!response.ok) { step.hidden = true; form.hidden = false; result.textContent = body.error; return; }
+        // Remove the withdrawn code from this browser: the saved code and the practice checkpoints kept under it
+        // (practice-events:<code>:<page>, guided_walk.js).
+        const same = (stored) => (stored || '').replace(/[^a-z0-9]/gi, '').toUpperCase() === code.replace(/[^a-z0-9]/gi, '').toUpperCase();
+        try {
+            if (same(localStorage.getItem('study_code'))) localStorage.removeItem('study_code');
+            for (let i = localStorage.length - 1; i >= 0; i--) {
+                const key = localStorage.key(i) || '';
+                if (key.startsWith('practice-events:') && same(key.split(':')[1])) localStorage.removeItem(key);
+            }
+        } catch(e) {}
+        step.hidden = true;
+        result.textContent = 'Your records have been deleted.';
+    } catch(e) { result.textContent = 'Withdrawal was not confirmed. Please try again.'; }
+};
+</script></main></html>

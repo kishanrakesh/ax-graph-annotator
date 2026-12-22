@@ -1,0 +1,7 @@
+# UI demo runtime settings. Full study protocol stays in the private study repo.
+seed: 42
+inclusion:
+  interactive_widget_roles: [link, button, textbox, searchbox, combobox, listbox, checkbox, radio, switch, slider, spinbutton]
+annotation:
+  annotators_per_page: 3
+  walk_cap: 50

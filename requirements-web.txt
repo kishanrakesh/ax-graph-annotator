@@ -1,0 +1,7 @@
+# Heroku web dyno only: the annotation tool's runtime dependencies.
+# The deploy-only branch copies this over requirements.txt, so the build skips torch and the other ML packages.
+flask>=3.0.0
+flask-cors>=4.0.0
+pyyaml>=6.0
+psycopg[binary]>=3.2,<4
+gunicorn>=23,<24

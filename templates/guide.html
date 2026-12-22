@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer guide</title>
+<!-- Words: app/guide/guide.txt (Kishan's approved guide), formatting only (app/guide_page.py). -->
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, sans-serif; margin: 0;
+         background: #f4f4f8; color: #1f2333; line-height: 1.55; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 24px 64px; background: white; min-height: 100vh; }
+  nav a, main a { color: #3730a3; }
+  nav { margin-bottom: 12px; }
+  h1 { font-size: 1.6em; margin: 8px 0 4px; }
+  .subtitle { color: #4a4f63; margin-top: 0; }
+  h2 { font-size: 1.3em; margin: 40px 0 8px; padding: 10px 0; border-top: 3px solid #3730a3; }
+  h3 { font-size: 1.05em; margin: 28px 0 6px; }
+  p, li { font-size: 1em; }
+  ol, ul { padding-left: 1.6em; }
+  li { margin: 4px 0; }
+  figure { margin: 12px 0 16px; }
+  figure img { max-width: 100%; height: auto; border: 1px solid #c9cbd6; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">← Back to List</a></nav>
+<h1>{{ title }}</h1>
+<p class="subtitle">{{ subtitle }}</p>
+{{ body|safe }}
+<nav><a href="/">← Back to List</a></nav>
+</main>
+</body>
+</html>

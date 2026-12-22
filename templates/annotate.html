@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annotating: {{ page_name }}</title>
+    <link rel="stylesheet" href="/static/ui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+        
+        #topbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            height: 64px;
+        }
+        
+        #topbar h1 {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        #topbar .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+        
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .status {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        #workspace { display: flex; height: calc(100vh - 64px); }
+        #snapshot-stage { flex: 1; min-width: 0; overflow: auto; background: #ddd; }
+        #snapshot-size { position: relative; }
+        #snapshot-frame { width: 1366px; height: 900px; border: none;
+            transform-origin: top left; position: absolute; top: 0; left: 0; }
+        #walk-panel { flex: 0 0 280px; padding: 16px; overflow-y: auto; color: #111827; }
+        #walk-panel p { margin: 12px 0; }
+        /* One sidebar (UI and practice jury, 20 Dec 2026): the walk's controls in groups, help, the source,
+           progress and save feedback. Buttons share app/ui.css; while a change saves, they dim and say so. */
+        .walk-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .walk-head h2 { font-size: 1.25em; }
+        #walk-controls { position: sticky; top: 0; background: #fff; padding: 4px 0 8px; z-index: 1; }
+        #walk-controls #walk-position { margin: 6px 0; font-weight: 600; }
+        #walk-panel #walk-saving { min-height: 1.3em; margin: 4px 0 0; font-weight: 600; color: #1e1b4b; }
+        #walk-instructions { border-top: 1px solid #d1d5db; margin-top: 8px; }
+        #walk-panel #walk-undo { margin: 2px 0 0; font-size: 0.9em; color: #374151; }
+        #walk-undo .ui-btn--quiet { padding: 2px 4px; }
+        #walk-panel #walk-remaining { font-weight: 600; color: #1e1b4b; }
+        #walk-panel[aria-busy="true"] .ui-btn, #walk-panel[aria-busy="true"] #walk-checklist button { opacity: .55; cursor: progress; }
+        #walk-complete { width: 100%; margin: 4px 0 8px; }
+        #walk-checklist { list-style: none; }
+        #walk-checklist button { width: 100%; padding: 8px; text-align: left; margin: 3px 0; font: inherit;
+            background: #fff; color: #111827; border: 1px solid #9ca3af; border-radius: 6px; cursor: pointer; }
+        #walk-checklist [aria-current="step"] { outline: 2px solid #1769aa; font-weight: 600; }
+        #practice-panel { background: #fff4c2; border: 2px solid #7a5c00; border-radius: 8px;
+            padding: 8px 12px; margin-bottom: 12px; font-size: 0.95em; }
+        #practice-panel h2 { font-size: 1.05em; }
+        #practice-panel p { margin: 8px 0; }
+        #practice-panel ol { padding-left: 1.4em; }
+        #practice-result { background: #fff; border: 1px solid #7a5c00; border-radius: 6px; padding: 6px 10px; margin: 8px 0; }
+        #practice-result h3 { font-size: 1em; }
+        #practice-items { list-style: none; }
+        #practice-items li { margin: 6px 0; }
+        #practice-items .label { font-weight: 700; margin-right: 4px; }
+        #practice-items .done .label { color: #1b5e20; }
+        #practice-items .not-yet .label { color: #5f4600; }
+        #practice-notes p { margin: 6px 0; font-weight: 600; }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(102, 126, 234, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 10000;
+        }
+        
+        .loading-overlay h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading" class="loading-overlay">
+        <h2>Loading Snapshot...</h2>
+        <div class="spinner"></div>
+    </div>
+    
+    <div id="topbar">
+        <h1>📝 Annotating: <span id="snapshot-name">{{ page_name }}</span></h1>
+        <div class="controls">
+            <span class="ui-chip" id="annotator-info"></span>
+            <label class="ui-chip">Zoom <select id="snapshot-zoom">
+                <option value="1">Fit</option><option value="1.25">125%</option>
+                <option value="1.5">150%</option><option value="2">200%</option>
+            </select></label>
+            <a href="/" class="ui-btn ui-btn--secondary" id="back-to-list">← Back to List</a>
+        </div>
+    </div>
+    
+    <div id="workspace">
+    <div id="snapshot-stage"><div id="snapshot-size">
+    <iframe id="snapshot-frame" width="1366" height="900" sandbox="allow-same-origin"></iframe>
+    </div></div>
+    <aside id="walk-panel" data-snapshot="{{ snapshot_id }}">
+        {% if practice %}
+        <!-- The practice instructions sit here, outside the saved page, so they can't be saved as targets. -->
+        <section id="practice-panel" aria-labelledby="practice-title">
+            <h2 id="practice-title">{{ practice.title }}</h2>
+            <p>{{ practice.setup }}</p>
+            <p>{{ practice.task }}</p>
+            {% if practice.steps %}<ol>{% for step in practice.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+            {% if practice.note %}<p>{{ practice.note }}</p>{% endif %}
+            <p>{{ practice.after }}</p>
+            <div id="practice-result" hidden>
+                <h3>Your result</h3>
+                <ul id="practice-items"></ul>
+                <div id="practice-notes" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+        {% endif %}
+        <div class="walk-head">
+            <h2>Guided walk</h2>
+            <button id="help-toggle" class="ui-btn ui-btn--quiet" type="button" aria-expanded="true"
+                    aria-controls="walk-instructions">Hide help</button>
+        </div>
+        <!-- Controls sit above the source name, so a long name cannot push them down. -->
+        <div id="walk-controls">
+            <p id="walk-position">Loading sources…</p>
+            <div class="ui-group" role="group" aria-label="Change source">
+                <button id="walk-previous" class="ui-btn ui-btn--secondary" disabled>Previous</button>
+                <button id="walk-next" class="ui-btn ui-btn--secondary" disabled>Next</button>
+            </div>
+            <!-- Design D (Kishan, 22 Dec 2026): only the answers the element's saved count allows are available
+                 (guided_walk.js show()). Unfinished takes an answer back, so it sits apart and quieter. -->
+            <div id="walk-decisions" class="ui-group" role="group" aria-label="Your answer for this source">
+                <button id="walk-answer-targets" data-state="targets" class="ui-btn ui-btn--secondary">Targets reviewed</button>
+                <button id="walk-answer-none" data-state="none" class="ui-btn ui-btn--secondary">None</button>
+                <button id="walk-answer-unsure" data-state="unsure" class="ui-btn ui-btn--secondary">Unsure</button>
+            </div>
+            <p id="walk-undo"><button id="walk-unfinished" data-state="unfinished" class="ui-btn ui-btn--quiet"
+                    aria-describedby="walk-undo-text">Unfinished</button>
+                <span id="walk-undo-text">Take back this element's answer. Your saved parts stay.</span></p>
+            <p id="walk-saving" role="status" aria-live="polite"></p>
+        </div>
+        <!-- The current source, its answer and saved count, the messages, progress and Complete page come together,
+             right under the controls; the help follows them (UI and practice jury, 20 Dec 2026). -->
+        <p id="walk-source"></p>
+        <p id="walk-state"></p>
+        <p id="walk-message" role="status"></p>
+        <p id="return-notice" hidden></p>
+        <p id="review-notice" hidden></p>
+        <a id="optional-review-link" class="ui-btn ui-btn--secondary" href="/optional-review/{{ snapshot_id }}" hidden>Optional review</a>
+        <p id="walk-progress"></p>
+        <p id="walk-remaining" hidden></p>
+        <button id="walk-complete" class="ui-btn ui-btn--primary">Complete page</button>
+        <div id="walk-instructions">
+            <p>The current source has a blue border. Use Previous or Next to change source.</p>
+            <p>Click an element on the page to save it as a target. Saved targets have a green border.</p>
+            <p>Click a saved target again to remove it. Changes save immediately. A double click counts as one click.</p>
+            <p>After checking the source, choose Targets reviewed, None, or Unsure. Review every source, then choose Complete page.</p>
+            <p>Press H to show or hide this guide.</p>
+        </div>
+        <ol id="walk-checklist" aria-label="Sources in page order"></ol>
+    </aside>
+    </div>
+    <script src="/static/snapshot_layout.js"></script>
+    <script src="/static/annotation_api.js"></script>
+    <script src="/static/annotator.js"></script>
+    <script src="/static/guided_walk.js"></script>
+    
+    <script>
+        const SNAPSHOT_ID = {{ snapshot_id|tojson }};
+        let annotatorName = null;
+        try { annotatorName = localStorage.getItem('study_code'); } catch (e) {}
+        if (!annotatorName) window.location.href = '/';
+        const iframe = document.getElementById('snapshot-frame');
+        
+        // Set iframe src with annotator parameter
+        iframe.src = `/snapshot/${SNAPSHOT_ID}/view?code=${encodeURIComponent(annotatorName)}`;
+        
+        // Display annotator info
+        document.getElementById('annotator-info').textContent = `👤 ${annotatorName}`;
+        
+        // Remove loading overlay when iframe loads. Progress and save feedback live in the side panel.
+        iframe.addEventListener('load', () => {
+            document.getElementById('loading').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+ANNOTATION TOOL: LOCAL PRACTICE GUIDE
+A development demo. This is not study enrollment.
+
+WHAT TO DO
+
+Start at the home page and get a local demo code. Open Practice 1 through Practice 5 in order. Follow the instructions beside each page.
+
+The blue border marks the element being explained. The green border marks a saved part that helps explain it. The tool also shows arrows and text labels. The arrows and text labels help distinguish the two roles without relying only on colour.
+
+Choose the page parts that explain the highlighted element. Click a saved part again to remove it. Use None if nothing adds meaning, or Unsure if you cannot decide. Save your answers as each practice page directs.
+
+THE CONTROLS
+
+1. Use Previous and Next to move between elements.
+2. The answer buttons "Targets reviewed", "None" and "Unsure", and below them "Unfinished", which takes back an element's answer.
+
+With no saved part, None and Unsure are available. With saved parts, Targets reviewed is available. An answer that doesn't fit stays grey. To take back an answer, click "Unfinished" below the answer buttons. Your saved parts stay.
+
+At the last element, the tool tells you about earlier unanswered elements. For example:
+2 elements still need an answer. Use the checklist to return to them.
+
+Practice 4 teaches completing a page after every element has an answer. The other practice pages have their own checkpoints. Study pages are absent from this demo.
+We suggest starting at the top of the list.
+
+The tutorial video will be re-rendered. The home page links it when it is available.
+
+LOCAL DATA
+
+The demo saves random codes, choices and timestamps in data/annotations.sqlite3. Keep the code to return to your demo work. Do not enter real study codes or personal information.
+
+QUESTIONS
+
+Contact Kishan.Rakesh@UTDallas.edu.

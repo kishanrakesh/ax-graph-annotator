@@ -1,0 +1,8 @@
+
+  body { margin: 0; background: #eef1f4; color: #1f1f1f; font-family: Arial, Helvetica, sans-serif; font-size: 22px; line-height: 1.45; }
+  main { width: 700px; margin: 24px auto 0 auto; }
+  .site { background: #ffffff; border: 1px solid #b9c0c8; border-radius: 8px; margin-top: 22px; padding: 20px 30px; }
+  .site h1 { font-size: 34px; margin: 0 0 12px 0; }
+  .site p { margin: 0 0 12px 0; }
+  button { font-size: 22px; padding: 8px 26px; }
+  a { color: #1a4fa0; text-decoration: underline; }

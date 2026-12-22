@@ -1,0 +1,7 @@
+LOCAL DEVELOPMENT DEMO
+
+This copy is for UI development with five fictional practice pages. It is not an invitation to join the research study and does not use the study's approved consent sheet.
+
+Continuing creates a random local demo code. Your choices and timestamps are stored on your computer in data/annotations.sqlite3. Use invented demo answers. Do not enter real study codes or personal information. Keep all generated databases and exports private.
+
+The agreement button below exercises the consent interface for testing only. Contact Kishan.Rakesh@UTDallas.edu for study questions.
