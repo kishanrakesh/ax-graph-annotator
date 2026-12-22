@@ -1,0 +1,10 @@
+{
+  "name": "AX Graph annotation tool",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "python -m pip install -r requirements.txt",
+  "postAttachCommand": "python app/web_annotator.py --host 0.0.0.0 --port 5000",
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": { "label": "Annotation tool", "onAutoForward": "openBrowser" }
+  }
+}
